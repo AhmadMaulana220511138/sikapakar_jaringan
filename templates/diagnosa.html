@@ -1,0 +1,100 @@
+{% extends "app.html" %}
+
+{% block title %}Diagnosa Jaringan - SIPAKAR{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="glass-card p-4 p-md-5">
+
+            <!-- HEADER -->
+            <div class="text-center mb-5">
+                <h3 class="fw-bold">Diagnosa Kerusakan Jaringan</h3>
+                <p class="text-muted">Metode Backward Chaining (Goal-driven)</p>
+            </div>
+
+            <!-- FORM / PERTANYAAN -->
+            {% if gejala %}
+            <form method="POST">
+                <div class="mb-4">
+                    <h6 class="fw-semibold mb-3">Gejala saat ini:</h6>
+                    <div class="form-check custom-check mb-3">
+                        <p class="fs-5">{{ gejala }}</p>
+                    </div>
+                </div>
+                <div class="d-grid gap-3 mt-4">
+                    <button type="submit" name="answer" value="yes"
+                            class="btn btn-success btn-lg rounded-pill py-2">Ya</button>
+                    <button type="submit" name="answer" value="no"
+                            class="btn btn-danger btn-lg rounded-pill py-2">Tidak</button>
+                </div>
+            </form>
+            {% endif %}
+
+            <!-- HASIL PASTI -->
+            {% if hasil %}
+            <hr class="my-5">
+            <h4 class="fw-bold mb-4 text-center">Hasil Diagnosa</h4>
+            <div class="alert alert-success p-4 mb-4 rounded-4 shadow-sm">
+                <h5 class="fw-bold mb-3">Diagnosa Utama</h5>
+                <p class="fs-5 mb-2"><b>{{ hasil.kerusakan }}</b></p>
+                <div class="mb-3">
+                    <span class="badge bg-success px-3 py-2 rounded-pill">Hasil Pasti</span>
+                </div>
+                <p class="mb-0"><b>Penyebab:</b> {{ hasil.penyebab }}</p>
+                <p class="mb-0 mt-2"><b>Solusi:</b>
+                    <ul class="mb-0">
+                        {% for s in hasil.solusi %}
+                        <li>{{ s }}</li>
+                        {% endfor %}
+                    </ul>
+                </p>
+            </div>
+            {% endif %}
+
+            <!-- KEMUNGKINAN -->
+            {% if kemungkinan %}
+            <hr class="my-5">
+            <h4 class="fw-bold mb-4 text-center">Kemungkinan Kerusakan</h4>
+            {% for k in kemungkinan %}
+            <div class="alert alert-info p-4 mb-4 rounded-4 shadow-sm">
+                <p class="fw-semibold mb-2">{{ k.kerusakan }}</p>
+                <span class="badge bg-primary rounded-pill px-3 py-2">{{ k.persentase }}%</span>
+                <p class="mb-0 mt-2"><b>Solusi:</b>
+                    <ul class="mb-0">
+                        {% for s in k.solusi %}
+                        <li>{{ s }}</li>
+                        {% endfor %}
+                    </ul>
+                </p>
+            </div>
+            {% endfor %}
+            {% elif not gejala and not hasil and not kemungkinan %}
+            <hr class="my-5">
+            <div class="alert alert-warning text-center p-4 rounded-4 shadow-sm">
+                <p class="fw-semibold mb-0">Tidak ada jawaban untuk gejala yang dipilih.</p>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+<style>
+.custom-check{
+    background:white;
+    border:1px solid #e5e7eb;
+    border-radius:14px;
+    padding:14px 16px;
+    transition:0.2s;
+}
+.custom-check:hover{
+    border-color:#2563eb;
+    background:#f8fafc;
+}
+.custom-check label{
+    cursor:pointer;
+    font-weight:500;
+}
+</style>
+{% endblock %}

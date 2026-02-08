@@ -1,0 +1,94 @@
+{% extends "app.html" %}
+
+{% block title %}Basis Pengetahuan - SIPAKAR Jaringan{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center my-5">
+    <div class="col-lg-10">
+
+        <!-- CARD UTAMA -->
+        <div class="glass-card p-4 p-md-5 shadow-sm">
+
+            <!-- HEADER -->
+            <div class="text-center mb-5">
+                <h3 class="fw-bold mb-2">
+                    <i class="bi bi-database text-primary"></i> Basis Pengetahuan
+                </h3>
+                <p class="text-muted">
+                    Menampilkan aturan (rule) sistem pakar untuk menganalisis kerusakan jaringan internet
+                    menggunakan metode <b>Backward Chaining</b>.
+                </p>
+            </div>
+
+            <!-- TABEL RULE -->
+            <div class="table-responsive">
+                <table class="table table-hover align-middle text-center">
+                    <thead class="table-light">
+                        <tr>
+                            <th>No</th>
+                            <th>Kode Rule</th>
+                            <th>Gejala</th>
+                            <th>Kerusakan</th>
+                            <th>Solusi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for rule in rules %}
+                        <tr class="align-top">
+                            <td>{{ loop.index }}</td>
+                            <td class="fw-semibold">R{{ loop.index }}</td>
+                            <td class="text-start">
+                                <ul class="mb-0 ps-3">
+                                    {% for g in rule.gejala %}
+                                    <li>{{ g }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </td>
+                            <td>{{ rule.kerusakan }}</td>
+                            <td class="text-start">{{ rule.solusi }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- KETERANGAN -->
+            <div class="mt-4">
+                <h6 class="fw-bold">Keterangan:</h6>
+                <ul class="text-muted mb-0">
+                    <li><b>Gejala</b> : Fakta yang diberikan pengguna</li>
+                    <li><b>Kerusakan</b> : Kesimpulan sistem</li>
+                    <li><b>Solusi</b> : Tindakan perbaikan</li>
+                    <li><b>Rule</b> : Aturan IF-THEN dalam backward chaining</li>
+                </ul>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- STYLE CUSTOM -->
+<style>
+.glass-card {
+    background: #ffffffcc; /* semi-transparent white */
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f0f8ff;
+}
+
+.table thead th {
+    border-bottom: 2px solid #2563eb;
+}
+
+.table td, .table th {
+    vertical-align: top;
+    padding: 12px 15px;
+}
+</style>
+
+{% endblock %}

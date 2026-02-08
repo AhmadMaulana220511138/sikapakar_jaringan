@@ -1,0 +1,251 @@
+{% extends "app.html" %}
+
+{% block title %}SIPAKAR-JARINGAN – Sistem Pakar Jaringan{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+
+<section class="hero-section">
+
+    <div class="container">
+
+        <div class="row justify-content-center text-center">
+
+            <div class="col-lg-9">
+
+                <!-- Badge -->
+                <span class="badge badge-soft mb-4">
+                    Sistem Pakar Backward Chaining
+                </span>
+
+                <!-- Title -->
+                <h1 class="hero-title mb-4">
+                    SIPAKAR JARINGAN
+                </h1>
+
+                <!-- Subtitle -->
+                <p class="hero-desc mb-5">
+
+                    Sistem pakar berbasis web untuk menganalisis dan
+                    mendiagnosis kerusakan jaringan internet
+                    pada lingkungan perkantoran menggunakan metode
+                    <b>Backward Chaining</b>.
+
+                </p>
+
+                <!-- Button -->
+                <a href="/diagnosa" class="btn btn-primary btn-lg px-5">
+
+                    <i class="bi bi-search me-2"></i>
+                    Mulai Diagnosa
+
+                </a>
+
+
+                <!-- Info -->
+                <div class="hero-info mt-5">
+
+                    <div>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Tanpa Login
+                    </div>
+
+                    <div>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Proses Cepat
+                    </div>
+
+                    <div>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Berbasis Aturan
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features-section">
+
+    <div class="container">
+
+        <div class="row text-center g-4">
+
+            <div class="col-md-4">
+
+                <div class="feature-card">
+
+                    <i class="bi bi-wifi"></i>
+
+                    <h5>Analisis Jaringan</h5>
+
+                    <p>
+                        Mendeteksi gangguan koneksi internet
+                        secara sistematis.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="feature-card">
+
+                    <i class="bi bi-cpu"></i>
+
+                    <h5>Backward Chaining</h5>
+
+                    <p>
+                        Menggunakan metode inferensi
+                        berbasis aturan pakar.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="feature-card">
+
+                    <i class="bi bi-tools"></i>
+
+                    <h5>Solusi Tepat</h5>
+
+                    <p>
+                        Memberikan rekomendasi perbaikan
+                        sesuai hasil analisis.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CUSTOM STYLE ================= -->
+
+<style>
+
+/* ================= HERO ================= */
+
+.hero-section{
+    background:#ffffff;
+    padding:120px 0 90px;
+}
+
+.badge-soft{
+    background:#eff6ff;
+    color:#2563eb;
+    font-weight:600;
+    padding:.6rem 1.3rem;
+    border-radius:30px;
+    font-size:.9rem;
+}
+
+.hero-title{
+    font-size:3.5rem;
+    font-weight:700;
+    letter-spacing:-1px;
+    color:#1e293b;
+}
+
+.hero-desc{
+    max-width:750px;
+    margin:auto;
+    color:#64748b;
+    font-size:1.15rem;
+    line-height:1.8;
+}
+
+
+/* ================= INFO ================= */
+
+.hero-info{
+    display:flex;
+    justify-content:center;
+    gap:2rem;
+    flex-wrap:wrap;
+    color:#64748b;
+    font-size:.9rem;
+}
+
+.hero-info i{
+    color:#22c55e;
+    margin-right:6px;
+}
+
+
+/* ================= FEATURES ================= */
+
+.features-section{
+    background:#f9fafb;
+    padding:80px 0;
+}
+
+.feature-card{
+    background:white;
+    border:1px solid #e5e7eb;
+    border-radius:14px;
+    padding:35px 25px;
+    height:100%;
+    transition:.25s;
+}
+
+.feature-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+}
+
+.feature-card i{
+    font-size:2.6rem;
+    color:#2563eb;
+    margin-bottom:15px;
+}
+
+.feature-card h5{
+    font-weight:600;
+    margin-bottom:10px;
+}
+
+.feature-card p{
+    color:#6b7280;
+    font-size:.95rem;
+    margin:0;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+    .hero-title{
+        font-size:2.6rem;
+    }
+
+    .hero-desc{
+        font-size:1rem;
+    }
+
+}
+
+</style>
+
+{% endblock %}

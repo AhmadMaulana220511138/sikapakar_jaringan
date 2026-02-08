@@ -1,0 +1,145 @@
+{% extends "app.html" %}
+
+{% block title %}Tentang | SIPAKAR-JARINGAN{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero-section text-center text-white d-flex align-items-center justify-content-center">
+    <div>
+        <h1 class="fw-bold display-5 mb-2">SIPAKAR JARINGAN</h1>
+        <p class="lead mb-3">Sistem Pakar Analisis Kerusakan Jaringan Internet</p>
+        <span class="badge bg-light text-dark px-4 py-2 rounded-pill">Metode Backward Chaining</span>
+    </div>
+</section>
+
+<!-- TENTANG APLIKASI -->
+<section class="py-5 bg-soft">
+    <div class="container">
+
+        <div class="glass-box mb-5 text-center">
+            <h3 class="fw-bold mb-3 text-primary">Tentang Aplikasi</h3>
+            <p>
+                SIPAKAR JARINGAN adalah aplikasi web yang membantu analisis dan diagnosis kerusakan
+                jaringan internet di lingkungan kantor atau instansi.
+            </p>
+            <p>
+                Sistem ini menggunakan metode <b>Backward Chaining</b> untuk menelusuri gejala
+                hingga menemukan penyebab utama dan memberikan solusi terbaik.
+            </p>
+        </div>
+
+        <!-- FITUR -->
+        <div class="row g-4 mb-5">
+            {% set fitur = [
+                {"icon":"bi-lightning-charge-fill","judul":"Diagnosa Cepat","des":"Analisis gangguan jaringan secara otomatis dalam hitungan detik."},
+                {"icon":"bi-cpu-fill","judul":"Sistem Pakar","des":"Berbasis aturan dan penalaran Backward Chaining."},
+                {"icon":"bi-shield-check","judul":"Akurat","des":"Memberikan hasil berdasarkan basis pengetahuan terstruktur."}
+            ] %}
+            
+            {% for f in fitur %}
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <i class="bi {{ f.icon }}"></i>
+                    <h5 class="mt-3">{{ f.judul }}</h5>
+                    <p>{{ f.des }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+<!-- TIM -->
+<div class="glass-box text-center">
+    <h3 class="fw-bold mb-4">Anggota Kelompok 4</h3>
+
+    <div class="row justify-content-center g-3">
+        {% set tim = [
+            {"nama":"Ahmad Maulana","nim":"220511138","kelas":"TI22A"},
+            {"nama":"Dafa Ramadani Putra","nim":"220511150","kelas":"TI22A"},
+            {"nama":"Dani Faturahma","nim":"220511045","kelas":"TI22A"},
+            {"nama":"Dimas Danendra","nim":"220511016","kelas":"TI22A"},
+            {"nama":"Felisya Nurul Amalia","nim":"230511164","kelas":"TI22A"},
+            {"nama":"Moch. Aldi Ridho S.","nim":"220511185","kelas":"TI22A"}
+        ] %}
+
+        {% for member in tim %}
+        <div class="col-md-4 col-lg-3">
+            <div class="team-card p-3">
+                <div class="avatar mb-2">{{ member.nama[0] }}</div>
+                <h6 class="fw-semibold mb-1">{{ member.nama }}</h6>
+                <small class="text-muted d-block">{{ member.nim }}</small>
+                <small class="text-muted">{{ member.kelas }}</small>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+
+    </div>
+</section>
+
+<!-- STYLE -->
+<style>
+/* HERO */
+.hero-section{
+    min-height: 250px;
+    background: linear-gradient(135deg,#2563eb,#0f172a);
+}
+
+/* BG SOFT */
+.bg-soft{ background: #f1f5f9; }
+
+/* GLASS CARD */
+.glass-box{
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 15px 25px rgba(0,0,0,0.1);
+}
+
+/* FEATURE CARD */
+.feature-card{
+    background: white;
+    border-radius: 20px;
+    padding: 25px 20px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s;
+}
+.feature-card:hover{
+    transform: translateY(-5px);
+}
+.feature-card i{
+    font-size: 2rem;
+    color: #2563eb;
+}
+
+/* TEAM CARD */
+.team-card{
+    background: white;
+    border-radius: 15px;
+    padding: 20px 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s;
+}
+.team-card:hover{
+    transform: translateY(-5px);
+}
+.avatar{
+    width: 60px;
+    height: 60px;
+    background: #2563eb;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.25rem;
+    margin: 0 auto;
+}
+</style>
+
+{% endblock %}
